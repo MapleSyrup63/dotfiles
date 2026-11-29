@@ -12,6 +12,8 @@ set $mod Mod4
 set $smod Shift
 set $alt Mod1
 floating_modifier $mod
+
+# Numpads
 set $numpad_off_1 KP_End
 set $numpad_off_2 KP_Down
 set $numpad_off_3 KP_Next
@@ -30,16 +32,56 @@ set $wm_color_border_inactive_bg     #3D0000
 set $wm_color_border_inactive_fg     #3D0000
 set $wm_color_background             #3D0000
 
-# Terminal, replace with whichever terminal you use
+# Terminal
 set $terminal kitty
  
-# Application finder command
-set $rofi "rofi -modi drun,run -show drun -show-icons"
+# Application finder
+set $app_finder "rofi -modi drun,run -show drun -show-icons"
+
+# Screenshot utility
+set $screenshot xfce4-screenshooter
+
+# Screen Lock utility
+set $lock /bin/i3lock-riced/i3lock-riced.sh
+
+# Compositor
+set $compositor picom
+
+# Bar
+set $bar polybar
+
+# Network
+set $nm nm-applet
+
+# Firewall
+set $firewall firewall-applet
+
+# Wallpaper utility
+set $wp_util feh
+set $wp_path "$HOME/Pictures/wallpapers/red_12.png"
+
+# Clipboard
+set $clip xfce4-clipman
 
 # Set Font size to 0, so borders are by themselves
 set $wm_font pango: MapleMono NL NF CN 0
 font $wm_font
 
+#####################
+#    ON-STARTUP 
+#####################
+# Compositor 
+exec --no-startup-id $compositor
+# Bar
+exec_always killall -q $bar; $bar
+# Network
+exec $nm
+# Firewall
+exec $firewall
+# Wallpaper
+exec_always killall -q $wp_util; $wp_util --bg-fill $wp_path
+# Clipboard
+exec_always killall -q $clip; $clip
 
 #####################
 #     COMMANDS 
@@ -51,14 +93,14 @@ bindsym $mod+Return exec $terminal
 # Kill focused window
 bindsym $mod+q kill
 
-# Start rofi
-bindsym $mod+d exec $rofi
+# Start Aplication Finder
+bindsym $mod+d exec $app_finder
 
-# Open screenshot utility
-bindsym Print exec xfce4-screenshooter
+# Start Screenshot utility
+bindsym Print exec $screenshot
 
-# i3-lockCOLOR
-bindsym Scroll_Lock exec /bin/i3lock-riced/i3lock-riced.sh
+# Start Screen Lock utility
+bindsym Pause exec $lock
 
 # Switch focus using cursor keys
 bindsym $mod+Left focus left
@@ -87,12 +129,6 @@ mode "resize" {
         # Pressing right will grow the window’s width.
         # Pressing up will shrink the window’s height.
         # Pressing down will grow the window’s height.
-        bindsym j resize shrink width 10 px or 10 ppt
-        bindsym k resize grow height 10 px or 10 ppt
-        bindsym l resize shrink height 10 px or 10 ppt
-        bindsym semicolon resize grow width 10 px or 10 ppt
-
-        # same bindings, but for the arrow keys
         bindsym Left resize shrink width 10 px or 10 ppt
         bindsym Down resize grow height 10 px or 10 ppt
         bindsym Up resize shrink height 10 px or 10 ppt
@@ -136,9 +172,9 @@ set $ws4 "4/ Terms "
 set $ws5 "5/ Files "
 set $ws6 "6/ Discord "
 set $ws7 "7/ Games "
-set $ws8 "8/ Any1 "
-set $ws9 "9/ Any2 "
-set $ws10 "10/󰝚 Tunes "
+set $ws8 "8/ Wildcard1 "
+set $ws9 "9/ Wildcard2 "
+set $ws10 "10/ Wildcard3 "
 
 # Switch to workspaces using numpad (numlock off)
 bindsym $mod+$numpad_off_1 workspace $ws1
@@ -175,7 +211,7 @@ bindsym $alt+$smod+Tab move container to workspace back_and_forth
 
 # Force certain applications to load on certain workspaces
 assign [class="librewolf"] $ws1
-assign [class="google-chrome"] $ws1
+assign [class="Chromium"] $ws1
 
 assign [class="VSCodium"] $ws2
 
@@ -186,8 +222,6 @@ assign [class="kitty"] $ws4
 assign [class="Thunar"] $ws5
 
 assign [class="discord"] $ws6
-
-assign [class="shortwave"] $ws10
 
 #####################
 #    APPEARANCE
@@ -205,20 +239,3 @@ client.unfocused        $wm_color_border_inactive_bg $wm_color_border_inactive_b
 client.urgent           $wm_color_border_inactive_bg $wm_color_border_inactive_bg $wm_color_border_inactive_fg $wm_color_border_inactive_bg $wm_color_border_inactive_bg
 client.placeholder      $wm_color_border_inactive_bg $wm_color_border_inactive_bg $wm_color_border_inactive_fg $wm_color_border_inactive_bg $wm_color_border_inactive_bg
 client.background       $wm_color_background
-
-
-#####################
-#    ON-STARTUP 
-#####################
-# picom 
-exec --no-startup-id picom
-# polybar
-exec_always killall -q polybar; polybar
-# network manager applet
-exec nm-applet
-# firewalld
-exec firewall-applet
-# wallpaper
-exec_always killall -q feh; feh --bg-fill $HOME/Pictures/wallpapers/red_12.png
-# the fuking clipboard, everything runs on this file lmao
-exec_always killall -q xfce4-clipman; xfce4-clipman
