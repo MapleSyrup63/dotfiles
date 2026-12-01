@@ -2,6 +2,10 @@
 
 ### A Red and Black theme for personal use
 
+![test](https://github.com/MapleSyrup63/dotfiles/blob/main/screenshots/idle.png?raw=true)
+
+# Dotfiles apply to...
+
 #### Base
 OS: Arch Linux ( https://github.com/archlinux )<br>
 WM: i3wm ( https://github.com/i3/i3 )<br>
