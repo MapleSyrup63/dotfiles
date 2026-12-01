@@ -29,7 +29,7 @@ Browser: Librewolf ( https://codeberg.org/librewolf )<br>
 Search Engine: DuckDuckGo (https://github.com/duckduckgo )<br>
 Startpage: Bonjourr ( https://github.com/victrme/Bonjourr )<br> 
 
-#### Image Credits:
+# Image Credits:
 red_4.jpg: [link](https://wallpapers.com/images/hd/red-4k-uhd-road-pine-trees-69cdci02690fescm.jpg)<br>
 red_11.jpg: [link](https://wallpapers.com/images/hd/cool-japanese-tree-54wg937hgavie86f.jpg)<br>
 red_12.png by [abs3nce](https://wallhaven.cc/user/abs3nce): [link](https://wallhaven.cc/w/9oemlk)<br>
